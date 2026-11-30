@@ -3,6 +3,7 @@ import pandas as pd
 NUMERICAS = ["ventas_retail", "transferencias_retail", "ventas_almacen"]
 TEXTOS = ["proveedor", "descripcion", "codigo_producto", "tipo_producto"]
 PATRON_MILES = r"^-?\d{1,3}(,\d{3})+(\.\d+)?$"
+CLAVE = ["anio", "mes", "proveedor", "codigo_producto"]
 
 
 def a_numero(serie: pd.Series) -> pd.Series:
@@ -66,6 +67,31 @@ def limpiar(df):
         vacios = int(df[col].isna().sum())
         if vacios > 0:
             reporte["avisos"][f"{col}: vacíos conservados (no se rellenan)"] = vacios
+
+    # 6. Validar mes y anio: se descartan las filas inválidas y se cuentan
+    invalidas = ~df["mes"].between(1, 12).fillna(False)
+    n = int(invalidas.sum())
+    if n > 0:
+        reporte["descartes"]["mes vacío o fuera de 1 a 12"] = n
+        df = df[~invalidas]
+
+    invalidas = df["anio"].isna()
+    n = int(invalidas.sum())
+    if n > 0:
+        reporte["descartes"]["anio vacio"] = n
+        df = df[~invalidas]
+
+    # 7. Duplicados
+    exactos = df.duplicated(keep="first")
+    n = int(exactos.sum())
+    if n > 0:
+        reporte["descartes"]["filas duplicadas exactas"] = n
+        df = df[~exactos]
+
+    repetidas = df.duplicated(subset=CLAVE, keep=False)
+    n = int(repetidas.sum())
+    if n > 0:
+        reporte["avisos"]["filas con la misma clave y cantidades distintas (se conservan)"] = n
 
     reporte["filas_validas"] = len(df)
     return df, reporte

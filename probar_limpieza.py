@@ -14,3 +14,5 @@ for clave, valor in reporte["correcciones"].items():
 for clave, valor in reporte["avisos"].items():
     print(f"{valor:>8,}  AVISO: {clave}")
 print(limpio.dtypes)
+for clave, valor in reporte["descartes"].items():
+    print(f"{valor:>8,}  DESCARTADAS: {clave}")
