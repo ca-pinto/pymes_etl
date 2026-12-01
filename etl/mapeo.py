@@ -34,6 +34,9 @@ def mapear_columnas(df):
     df_mapeado = df[list(renombres)].rename(columns = renombres)
     return df_mapeado, renombres, sin_mapear
 
+ESQUEMA = ["anio", "mes", "proveedor", "codigo_producto", "descripcion",
+           "tipo_producto", "ventas_retail", "transferencias_retail", "ventas_almacen"]
+
 if __name__ == "__main__":
     for prueba in ["ITEM CODE", "calendar_year", ":id"]:
         print(repr(prueba), "->", repr(normalizar_nombre(prueba)))
