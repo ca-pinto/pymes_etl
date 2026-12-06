@@ -22,7 +22,7 @@ def limpiar(df):
     df = df.copy()
     reporte = {"filas_leidas": len(df), "correcciones": {}, "descartes": {}, "avisos": {}}
 
-    # 1. Cantidades: negativos entre paréntesis y separador de miles
+    # 1. Cantidades: negativos entre parentesis y separador de miles
     for col in NUMERICAS:
         original = df[col].astype("string")
         con_parentesis = int(original.str.match(r"^\s*\(.*\)\s*$", na=False).sum())
@@ -54,7 +54,7 @@ def limpiar(df):
         if cambiados > 0:
             reporte["correcciones"][f"{col}: espacios sobrantes eliminados"] = cambiados
 
-    # 4. Rellenar proveedor y tipo_producto (después de normalizar el texto)
+    # 4. Rellenar proveedor y tipo_producto (despues de normalizar el texto)
     for col, etiqueta in [("proveedor", "SIN PROVEEDOR"), ("tipo_producto", "SIN TIPO")]:
         df[col] = df[col].replace("", pd.NA)
         vacios = int(df[col].isna().sum())
@@ -62,13 +62,13 @@ def limpiar(df):
             reporte["correcciones"][f"{col}: vacío rellenado con '{etiqueta}'"] = vacios
         df[col] = df[col].fillna(etiqueta)
 
-    # 5. Cantidades vacías: se conservan y se avisa
+    # 5. Cantidades vacias: se conservan y se avisa
     for col in NUMERICAS:
         vacios = int(df[col].isna().sum())
         if vacios > 0:
             reporte["avisos"][f"{col}: vacíos conservados (no se rellenan)"] = vacios
 
-    # 6. Validar mes y anio: se descartan las filas inválidas y se cuentan
+    # 6. Validar mes y anio: se descartan las filas invalidas y se cuentan
     invalidas = ~df["mes"].between(1, 12).fillna(False)
     n = int(invalidas.sum())
     if n > 0:
