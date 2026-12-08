@@ -1,0 +1,8 @@
+# Tema visual de SalesLens, inspirado en Night Owl.
+[theme]
+base = "dark"
+primaryColor = "#82AAFF"
+backgroundColor = "#011627"
+secondaryBackgroundColor = "#0B2942"
+textColor = "#D6DEEB"
+font = "sans serif"

@@ -1,14 +1,32 @@
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
+import plotly.io as pio
 import streamlit as st
 
 from etl import eda
 from etl.mapeo import ESQUEMA
 from etl.pipeline import procesar
 
-st.set_page_config(page_title="ETL para PYMEs", layout="wide")
-st.title("ETL para PYMEs")
+APP_NAME = "SalesLens"
+APP_ICON = "🔎"
+
+NIGHT_OWL = {
+    "bg": "#011627", "bg_alt": "#0B2942", "grid": "#1D3B53", "text": "#D6DEEB",
+    "blue": "#82AAFF", "cyan": "#7FDBCA", "purple": "#C792EA", "green": "#ADDB67",
+    "yellow": "#ECCC8D", "orange": "#F78C6C", "red": "#EF5350",
+}
+pio.templates["night_owl"] = go.layout.Template(layout=go.Layout(
+    paper_bgcolor=NIGHT_OWL["bg"], plot_bgcolor=NIGHT_OWL["bg"],
+    font=dict(color=NIGHT_OWL["text"]),
+    colorway=[NIGHT_OWL[c] for c in ("blue", "cyan", "purple", "green", "yellow", "orange", "red")],
+    xaxis=dict(gridcolor=NIGHT_OWL["grid"], zerolinecolor=NIGHT_OWL["grid"]),
+    yaxis=dict(gridcolor=NIGHT_OWL["grid"], zerolinecolor=NIGHT_OWL["grid"]),
+))
+pio.templates.default = "night_owl"
+
+st.set_page_config(page_title=APP_NAME, page_icon=APP_ICON, layout="wide")
+st.title(f"{APP_ICON} {APP_NAME}")
 st.caption("Sube archivos de ventas en CSV, JSON o XML: se limpian, se consolidan y se analizan.")
 
 
